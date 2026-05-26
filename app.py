@@ -15,6 +15,36 @@ def ask():
     if not query:
         return jsonify({"error": "No query provided"}), 400
 
+    # Check for simple conversational messages FIRST before anything else
+    simple_triggers = ["thank", "thanks", "ok", "okay", "bye", "great", 
+                      "perfect", "got it", "will do", "i will do that",
+                      "understood", "alright", "cheers", "appreciate"]
+    
+    if len(query.split()) <= 6 and any(word in query.lower() for word in simple_triggers):
+        return jsonify({
+            "response": "You're welcome! 😊 Feel free to reach out if you have any other questions. Have a great day!",
+            "ras": "N/A",
+            "reliability": "N/A",
+            "approved": "N/A",
+            "rejected": "N/A"
+        })
+
+    # Build context from history
+    if len(history) > 1:
+        context = "\n".join([f"{m['role'].capitalize()}: {m['content']}" for m in history[:-1]])
+        full_query = f"Previous conversation:\n{context}\n\nCurrent question: {query}"
+    else:
+        full_query = query
+
+    result = run_supportguard(full_query)
+    return jsonify({
+        "response": result["final_response"],
+        "ras": result["arbitration"]["average_ras"],
+        "reliability": result["reliability"]["reliability_score"],
+        "approved": len(result["arbitration"]["approved_fragments"]),
+        "rejected": len(result["arbitration"]["rejected_fragments"])
+    })
+
     # Check for simple conversational messages
     simple_responses = [
         "thank you", "thanks", "okay", "ok", "bye", "goodbye",

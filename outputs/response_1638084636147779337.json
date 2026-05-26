@@ -1,0 +1,89 @@
+{
+  "query": "I was charged twice this month and I want a refund.",
+  "final_response": "It sounds like you've experienced a duplicate charge. This can sometimes happen due to a system error. To investigate and process your refund, please contact our support team with your transaction ID. Duplicate charges can occur due to a system error. To investigate and refund the duplicate charge, please contact support with your transaction ID. Refunds are typically processed within 5-7 business days.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "It sounds like you've experienced a duplicate charge. This can sometimes happen due to a system error. To investigate and process your refund, please contact our support team with your transaction ID.",
+        "ras": 0.3
+      },
+      {
+        "agent": "policy",
+        "fragment": "Please contact our support team for assistance with this request.",
+        "ras": 0.245
+      },
+      {
+        "agent": "factual",
+        "fragment": "Duplicate charges can occur due to a system error. To investigate and refund the duplicate charge, please contact support with your transaction ID. Refunds are typically processed within 5-7 business days.",
+        "ras": 0.25
+      },
+      {
+        "agent": "tone",
+        "fragment": "Oh no, I'm really sorry to hear about the double charge you experienced this month. That's definitely not right, and I completely understand why you'd want a refund. I'm here to help you get this sorted out right away.",
+        "ras": 0.095
+      }
+    ],
+    "rejected_fragments": [],
+    "ras_scores": [
+      0.3,
+      0.245,
+      0.25,
+      0.095
+    ],
+    "average_ras": 0.2225
+  },
+  "reliability": {
+    "reliability_score": 0.5847,
+    "hallucination_rate": 0.0,
+    "policy_compliance_score": 0.0,
+    "stability": 0.9233,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "billing",
+      "key_elements": [
+        "charged twice",
+        "refund"
+      ],
+      "response_fragment": "It sounds like you've experienced a duplicate charge. This can sometimes happen due to a system error. To investigate and process your refund, please contact our support team with your transaction ID.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "intent"
+    },
+    {
+      "agent": "policy",
+      "policy_compliant": false,
+      "violations": [],
+      "response_fragment": "Please contact our support team for assistance with this request.",
+      "severity": "high",
+      "confidence_score": 0.7,
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "supported_claims": [
+        "Duplicate charges can occur due to a system error.",
+        "You should contact support with your transaction ID for duplicate charges.",
+        "Support will investigate and refund the duplicate charge.",
+        "Refunds for duplicate charges are processed within 5-7 business days."
+      ],
+      "unsupported_claims": [],
+      "response_fragment": "Duplicate charges can occur due to a system error. To investigate and refund the duplicate charge, please contact support with your transaction ID. Refunds are typically processed within 5-7 business days.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "Oh no, I'm really sorry to hear about the double charge you experienced this month. That's definitely not right, and I completely understand why you'd want a refund. I'm here to help you get this sorted out right away.",
+      "severity": "high",
+      "confidence_score": 0.95,
+      "agent": "tone"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "query": "Hi, where do i update my billing address ?",
+  "final_response": "You can usually update your billing address by going to Account Settings, often within the Billing section.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "You can usually update your billing address by going to Account Settings, often within the Billing section.",
+        "ras": 0.27
+      },
+      {
+        "agent": "policy",
+        "fragment": "You can update your billing address by logging into your account and navigating to the 'Account Settings' or 'Billing Information' section. Look for an option to manage your payment methods or billing details there.",
+        "ras": 0.1995
+      },
+      {
+        "agent": "factual",
+        "fragment": "Our current documents provide instructions for updating your payment method. You can do this by going to Account Settings, selecting Billing, and clicking Update Payment Method. Please note that specific instructions for updating your billing address are not directly available in our FAQs.",
+        "ras": 0.1275
+      }
+    ],
+    "rejected_fragments": [
+      {
+        "agent": "tone",
+        "fragment": "Hi there! You can usually update your billing address by logging into your account and navigating to the 'Account Settings' or 'Billing Information' section.",
+        "ras": 0.019
+      }
+    ],
+    "ras_scores": [
+      0.27,
+      0.1995,
+      0.1275,
+      0.019
+    ],
+    "average_ras": 0.154
+  },
+  "reliability": {
+    "reliability_score": 0.7814,
+    "hallucination_rate": 0.5,
+    "policy_compliance_score": 1.0,
+    "stability": 0.9072,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "billing",
+      "key_elements": [
+        "update billing address"
+      ],
+      "response_fragment": "You can usually update your billing address by going to Account Settings, often within the Billing section.",
+      "severity": "high",
+      "confidence_score": 0.9,
+      "agent": "intent"
+    },
+    {
+      "policy_compliant": true,
+      "violations": [],
+      "response_fragment": "You can update your billing address by logging into your account and navigating to the 'Account Settings' or 'Billing Information' section. Look for an option to manage your payment methods or billing details there.",
+      "severity": "medium",
+      "confidence_score": 0.95,
+      "agent": "policy"
+    },
+    {
+      "supported_claims": [
+        "You can update your payment method by going to Account Settings, selecting Billing, and clicking Update Payment Method."
+      ],
+      "unsupported_claims": [
+        "Specific instructions on how to update your billing address are not explicitly detailed in the provided FAQ documents."
+      ],
+      "response_fragment": "Our current documents provide instructions for updating your payment method. You can do this by going to Account Settings, selecting Billing, and clicking Update Payment Method. Please note that specific instructions for updating your billing address are not directly available in our FAQs.",
+      "severity": "medium",
+      "confidence_score": 0.85,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "Hi there! You can usually update your billing address by logging into your account and navigating to the 'Account Settings' or 'Billing Information' section.",
+      "severity": "low",
+      "confidence_score": 0.95,
+      "agent": "tone"
+    }
+  ]
+}

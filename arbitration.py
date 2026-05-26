@@ -24,7 +24,6 @@ def calculate_ras(agent_outputs: list) -> dict:
         weight = AGENT_WEIGHTS.get(agent_name, 0.1)
         severity = SEVERITY_SCORES.get(severity_label, 0.2)
 
-        # Correct RAS formula: (wa * Si * Ca,i) / total_weight
         ras = (weight * severity * confidence) / total_weight
         ras = round(ras, 4)
         ras_scores.append(ras)
@@ -55,16 +54,31 @@ def calculate_ras(agent_outputs: list) -> dict:
 def build_final_response(arbitration_result: dict) -> str:
     """
     Builds the final customer response from approved fragments.
+    Excludes generic fallback error fragments.
+    Takes only the single highest RAS fragment for a clean response.
     """
     approved = arbitration_result["approved_fragments"]
 
     if not approved:
         return "We're sorry, we could not generate a verified response at this time. Please contact our support team directly."
 
-    priority = {"policy": 1, "factual": 2, "intent": 3, "tone": 4}
-    approved.sort(key=lambda x: priority.get(x["agent"], 5))
+    # Filter out generic fallback fragments
+    fallback_phrases = [
+        "please contact our support team for assistance with this request",
+        "thank you for contacting support. we will look into your query",
+        "our team will ensure your request is handled in line with our policies",
+        "we will look into your query"
+    ]
 
-    # Use only top 2 highest RAS fragments for cleaner response
-    approved_sorted = sorted(approved, key=lambda x: x["ras"], reverse=True)
-    combined = " ".join([f["fragment"] for f in approved_sorted[:2]])
-    return combined
+    filtered = [
+        f for f in approved
+        if not any(phrase in f["fragment"].lower() for phrase in fallback_phrases)
+    ]
+
+    # If filtering removed everything use original approved list
+    if not filtered:
+        filtered = approved
+
+    # Use only the single highest RAS fragment for clean non-repetitive response
+    approved_sorted = sorted(filtered, key=lambda x: x["ras"], reverse=True)
+    return approved_sorted[0]["fragment"]
