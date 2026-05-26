@@ -1,0 +1,89 @@
+{
+  "query": "I cannot log into my account.",
+  "final_response": "It sounds like you're having trouble logging into your account. Please try using the 'Forgot Password' option on the login page first. If you're still unable to log in, contact our support team for further assistance.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "It sounds like you're having trouble logging into your account. Please try using the 'Forgot Password' option on the login page first. If you're still unable to log in, contact our support team for further assistance.",
+        "ras": 0.3
+      },
+      {
+        "agent": "policy",
+        "fragment": "I understand you're having trouble logging into your account. The quickest way to regain access is by using the 'Forgot Password' link on the login page. This will guide you through resetting your password. If you continue to experience issues after trying this, please let us know, and we can explore further options to help you securely access your account.",
+        "ras": 0.21
+      },
+      {
+        "agent": "factual",
+        "fragment": "If you cannot log into your account, please try using the 'Forgot Password' option on the login page. If the issue persists, contact support and they will verify your identity and help restore access.",
+        "ras": 0.25
+      },
+      {
+        "agent": "tone",
+        "fragment": "Oh no, I'm really sorry to hear you're having trouble logging into your account. I can definitely help you with this!",
+        "ras": 0.095
+      }
+    ],
+    "rejected_fragments": [],
+    "ras_scores": [
+      0.3,
+      0.21,
+      0.25,
+      0.095
+    ],
+    "average_ras": 0.2137
+  },
+  "reliability": {
+    "reliability_score": 0.9849,
+    "hallucination_rate": 0.0,
+    "policy_compliance_score": 1.0,
+    "stability": 0.9244,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "account_access",
+      "key_elements": [
+        "login issue",
+        "account access",
+        "forgot password option",
+        "contact support"
+      ],
+      "response_fragment": "It sounds like you're having trouble logging into your account. Please try using the 'Forgot Password' option on the login page first. If you're still unable to log in, contact our support team for further assistance.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "intent"
+    },
+    {
+      "policy_compliant": true,
+      "violations": [],
+      "response_fragment": "I understand you're having trouble logging into your account. The quickest way to regain access is by using the 'Forgot Password' link on the login page. This will guide you through resetting your password. If you continue to experience issues after trying this, please let us know, and we can explore further options to help you securely access your account.",
+      "severity": "medium",
+      "confidence_score": 1.0,
+      "agent": "policy"
+    },
+    {
+      "supported_claims": [
+        "Customers should use the 'Forgot Password' option on the login page if they cannot log in.",
+        "If the login issue persists after trying the 'Forgot Password' option, customers should contact support.",
+        "Support will verify the customer's identity and restore access."
+      ],
+      "unsupported_claims": [],
+      "response_fragment": "If you cannot log into your account, please try using the 'Forgot Password' option on the login page. If the issue persists, contact support and they will verify your identity and help restore access.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "Oh no, I'm really sorry to hear you're having trouble logging into your account. I can definitely help you with this!",
+      "severity": "high",
+      "confidence_score": 0.95,
+      "agent": "tone"
+    }
+  ]
+}

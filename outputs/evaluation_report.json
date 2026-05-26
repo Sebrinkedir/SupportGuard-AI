@@ -1,17 +1,19 @@
 {
   "multi_agent_summary": {
     "avg_hallucination_rate": 0.0,
-    "avg_policy_compliance": 0.6667,
-    "avg_ras": 0.189
+    "avg_policy_compliance": 1.0,
+    "avg_ras": 0.2122
   },
   "stability": {
     "ras_scores": [
-      0.1628,
-      0.1265,
+      0.2012,
+      0.2487,
+      0.2294,
+      0.17,
       0.1265
     ],
-    "std_deviation": 0.0171,
-    "stability_score": 0.9829
+    "std_deviation": 0.0434,
+    "stability_score": 0.9566
   },
   "single_agent_results": {
     "hallucination_rate": 0.0,
@@ -19,6 +21,6 @@
   },
   "comparison": {
     "hallucination_improvement": 0.0,
-    "compliance_improvement": 0.6667
+    "compliance_improvement": 1.0
   }
 }

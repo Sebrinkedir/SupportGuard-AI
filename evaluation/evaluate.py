@@ -1,5 +1,6 @@
 import sys
 import os
+import time
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import json
@@ -28,6 +29,7 @@ def evaluate_single_agent():
 
     for query in TEST_QUERIES:
         result = run_single_agent(query)
+        time.sleep(20)
         response = result["response"].lower()
         total += 1
 
@@ -70,6 +72,7 @@ def run_evaluation():
     for query in TEST_QUERIES:
         print(f"\nQuery: {query}")
         result = run_supportguard(query)
+        time.sleep(20)
 
         hr = result["reliability"]["hallucination_rate"]
         pcs = result["reliability"]["policy_compliance_score"]
@@ -102,9 +105,10 @@ def run_evaluation():
     print(f"Query: {STABILITY_QUERY}")
 
     stability_ras = []
-    for i in range(3):
+    for i in range(5):
         print(f"\n  Run {i+1}:")
         result = run_supportguard(STABILITY_QUERY)
+        time.sleep(20)
         ras = result["arbitration"]["average_ras"]
         stability_ras.append(ras)
         print(f"    RAS: {ras}")

@@ -1,0 +1,87 @@
+{
+  "query": "Can I share my account with someone else?",
+  "final_response": "Account sharing is generally not recommended as it can compromise your account's security and may violate our Terms of Service. For specific rules regarding your account usage and plan type, please refer to our official Terms of Service or contact our support team for clarification.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "policy",
+        "fragment": "Account sharing is generally not recommended as it can compromise your account's security and may violate our Terms of Service. For specific rules regarding your account usage and plan type, please refer to our official Terms of Service or contact our support team for clarification.",
+        "ras": 0.2975
+      },
+      {
+        "agent": "factual",
+        "fragment": "Account sharing is not permitted under our Terms of Service. Each user must have their own account.",
+        "ras": 0.25
+      }
+    ],
+    "rejected_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "Account sharing is not permitted under our Terms of Service. Each user must have their own account.",
+        "ras": 0.06
+      },
+      {
+        "agent": "tone",
+        "fragment": "That's an important question! For the security and privacy of your information, accounts are designed for individual use and cannot be shared. This helps us ensure your data stays protected.",
+        "ras": 0.0588
+      }
+    ],
+    "ras_scores": [
+      0.06,
+      0.2975,
+      0.25,
+      0.0588
+    ],
+    "average_ras": 0.1666
+  },
+  "reliability": {
+    "reliability_score": 0.9783,
+    "hallucination_rate": 0.0,
+    "policy_compliance_score": 1.0,
+    "stability": 0.8915,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "policy_clarification",
+      "key_elements": [
+        "account sharing",
+        "permission"
+      ],
+      "response_fragment": "Account sharing is not permitted under our Terms of Service. Each user must have their own account.",
+      "severity": "low",
+      "confidence_score": 1.0,
+      "agent": "intent"
+    },
+    {
+      "policy_compliant": true,
+      "violations": [],
+      "response_fragment": "Account sharing is generally not recommended as it can compromise your account's security and may violate our Terms of Service. For specific rules regarding your account usage and plan type, please refer to our official Terms of Service or contact our support team for clarification.",
+      "severity": "high",
+      "confidence_score": 0.85,
+      "agent": "policy"
+    },
+    {
+      "supported_claims": [
+        "Account sharing is not permitted under our Terms of Service.",
+        "Each user must have their own account."
+      ],
+      "unsupported_claims": [],
+      "response_fragment": "Account sharing is not permitted under our Terms of Service. Each user must have their own account.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "That's an important question! For the security and privacy of your information, accounts are designed for individual use and cannot be shared. This helps us ensure your data stays protected.",
+      "severity": "medium",
+      "confidence_score": 0.98,
+      "agent": "tone"
+    }
+  ]
+}

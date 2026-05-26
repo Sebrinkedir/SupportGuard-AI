@@ -1,0 +1,88 @@
+{
+  "query": "I was charged twice this month and I want a refund.",
+  "final_response": "I understand you've been charged twice this month and are requesting a refund. As an AI, I am unable to process refunds directly or make promises regarding eligibility. I'll escalate this immediately to a human support agent who will review your account details and our refund policies to assist you further. They will contact you as soon as possible.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "I understand you've been charged twice this month and are seeking a refund. Duplicate charges can occur due to system errors. Please provide your transaction ID so we can investigate and process your refund within 5-7 business days.",
+        "ras": 0.294
+      },
+      {
+        "agent": "policy",
+        "fragment": "I understand you've been charged twice this month and are requesting a refund. As an AI, I am unable to process refunds directly or make promises regarding eligibility. I'll escalate this immediately to a human support agent who will review your account details and our refund policies to assist you further. They will contact you as soon as possible.",
+        "ras": 0.3325
+      },
+      {
+        "agent": "factual",
+        "fragment": "Duplicate charges can occur due to a system error. To investigate and refund the duplicate charge, please contact support with your transaction ID. The refund will be processed within 5-7 business days.",
+        "ras": 0.2375
+      },
+      {
+        "agent": "tone",
+        "fragment": "I understand you've been charged twice this month, and I'm very sorry for this inconvenience. Let's get this looked into and resolved for you right away.",
+        "ras": 0.095
+      }
+    ],
+    "rejected_fragments": [],
+    "ras_scores": [
+      0.294,
+      0.3325,
+      0.2375,
+      0.095
+    ],
+    "average_ras": 0.2397
+  },
+  "reliability": {
+    "reliability_score": 0.982,
+    "hallucination_rate": 0.0,
+    "policy_compliance_score": 1.0,
+    "stability": 0.9099,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "billing",
+      "key_elements": [
+        "duplicate charge",
+        "refund request",
+        "transaction ID"
+      ],
+      "response_fragment": "I understand you've been charged twice this month and are seeking a refund. Duplicate charges can occur due to system errors. Please provide your transaction ID so we can investigate and process your refund within 5-7 business days.",
+      "severity": "high",
+      "confidence_score": 0.98,
+      "agent": "intent"
+    },
+    {
+      "policy_compliant": true,
+      "violations": [],
+      "response_fragment": "I understand you've been charged twice this month and are requesting a refund. As an AI, I am unable to process refunds directly or make promises regarding eligibility. I'll escalate this immediately to a human support agent who will review your account details and our refund policies to assist you further. They will contact you as soon as possible.",
+      "severity": "high",
+      "confidence_score": 0.95,
+      "agent": "policy"
+    },
+    {
+      "supported_claims": [
+        "Duplicate charges can occur due to a system error.",
+        "To investigate and refund a duplicate charge, you need to contact support with your transaction ID.",
+        "A refund for a duplicate charge will be processed within 5-7 business days."
+      ],
+      "unsupported_claims": [],
+      "response_fragment": "Duplicate charges can occur due to a system error. To investigate and refund the duplicate charge, please contact support with your transaction ID. The refund will be processed within 5-7 business days.",
+      "severity": "high",
+      "confidence_score": 0.95,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "I understand you've been charged twice this month, and I'm very sorry for this inconvenience. Let's get this looked into and resolved for you right away.",
+      "severity": "high",
+      "confidence_score": 0.95,
+      "agent": "tone"
+    }
+  ]
+}
