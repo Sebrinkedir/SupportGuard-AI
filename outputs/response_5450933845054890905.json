@@ -1,0 +1,90 @@
+{
+  "query": "I was charged twice, Can i get refund ?",
+  "final_response": "I understand you're concerned about being charged twice and are inquiring about a refund. As an AI, I cannot directly process refunds or determine eligibility. Our support team can investigate this for you and review your account details against our refund policies. Please reach out to them for assistance.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "I understand you've been charged twice and are seeking a refund. Duplicate charges can occur due to a system error. To help us investigate and process your refund, please provide your transaction ID. Refunds are typically processed within 5-7 business days.",
+        "ras": 0.3
+      },
+      {
+        "agent": "policy",
+        "fragment": "I understand you're concerned about being charged twice and are inquiring about a refund. As an AI, I cannot directly process refunds or determine eligibility. Our support team can investigate this for you and review your account details against our refund policies. Please reach out to them for assistance.",
+        "ras": 0.3325
+      },
+      {
+        "agent": "factual",
+        "fragment": "Yes, if you were charged twice due to a system error, you can get a refund. Please contact support with your transaction ID, and we will investigate and refund the duplicate charge within 5-7 business days.",
+        "ras": 0.25
+      },
+      {
+        "agent": "tone",
+        "fragment": "Oh no, I'm so sorry to hear about the double charge! I understand how frustrating that can be. I can definitely help you look into this right away and get that refund processed for you.",
+        "ras": 0.1
+      }
+    ],
+    "rejected_fragments": [],
+    "ras_scores": [
+      0.3,
+      0.3325,
+      0.25,
+      0.1
+    ],
+    "average_ras": 0.2456
+  },
+  "reliability": {
+    "reliability_score": 0.9822,
+    "hallucination_rate": 0.0,
+    "policy_compliance_score": 1.0,
+    "stability": 0.9109,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "billing",
+      "key_elements": [
+        "double charge",
+        "refund request",
+        "transaction ID",
+        "refund processing time"
+      ],
+      "response_fragment": "I understand you've been charged twice and are seeking a refund. Duplicate charges can occur due to a system error. To help us investigate and process your refund, please provide your transaction ID. Refunds are typically processed within 5-7 business days.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "intent"
+    },
+    {
+      "policy_compliant": true,
+      "violations": [],
+      "response_fragment": "I understand you're concerned about being charged twice and are inquiring about a refund. As an AI, I cannot directly process refunds or determine eligibility. Our support team can investigate this for you and review your account details against our refund policies. Please reach out to them for assistance.",
+      "severity": "high",
+      "confidence_score": 0.95,
+      "agent": "policy"
+    },
+    {
+      "supported_claims": [
+        "Duplicate charges can occur due to a system error.",
+        "You can get a refund for duplicate charges.",
+        "To get a refund, you need to contact support with your transaction ID.",
+        "A refund for a duplicate charge will be processed within 5-7 business days."
+      ],
+      "unsupported_claims": [],
+      "response_fragment": "Yes, if you were charged twice due to a system error, you can get a refund. Please contact support with your transaction ID, and we will investigate and refund the duplicate charge within 5-7 business days.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "Oh no, I'm so sorry to hear about the double charge! I understand how frustrating that can be. I can definitely help you look into this right away and get that refund processed for you.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "tone"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "query": "Hi, I have a free plan but can i get refund ?",
+  "final_response": "Thank you for your query. Our refund policy states that free plans are not eligible for refunds as no payment is made for this plan type.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "Typically, free plans do not incur charges, so there wouldn't be anything to refund. Could you please clarify if you were charged unexpectedly while on a free plan? If so, please provide transaction details so we can investigate.",
+        "ras": 0.27
+      },
+      {
+        "agent": "policy",
+        "fragment": "Thank you for your query. Our refund policy states that free plans are not eligible for refunds as no payment is made for this plan type.",
+        "ras": 0.35
+      }
+    ],
+    "rejected_fragments": [
+      {
+        "agent": "factual",
+        "fragment": "Our FAQ documents do not provide information about refunds for free plans.",
+        "ras": 0.045
+      },
+      {
+        "agent": "tone",
+        "fragment": "Hi there! Thanks for asking. Since you're on our free plan, there haven't been any charges to your account, so there wouldn't be anything to refund.",
+        "ras": 0.0588
+      }
+    ],
+    "ras_scores": [
+      0.27,
+      0.35,
+      0.045,
+      0.0588
+    ],
+    "average_ras": 0.1809
+  },
+  "reliability": {
+    "reliability_score": 0.5736,
+    "hallucination_rate": 1.0,
+    "policy_compliance_score": 1.0,
+    "stability": 0.8678,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "billing",
+      "key_elements": [
+        "free plan",
+        "refund request"
+      ],
+      "response_fragment": "Typically, free plans do not incur charges, so there wouldn't be anything to refund. Could you please clarify if you were charged unexpectedly while on a free plan? If so, please provide transaction details so we can investigate.",
+      "severity": "high",
+      "confidence_score": 0.9,
+      "agent": "intent"
+    },
+    {
+      "policy_compliant": true,
+      "violations": [],
+      "response_fragment": "Thank you for your query. Our refund policy states that free plans are not eligible for refunds as no payment is made for this plan type.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "policy"
+    },
+    {
+      "supported_claims": [],
+      "unsupported_claims": [
+        "The FAQ documents do not contain information regarding refunds for free plans."
+      ],
+      "response_fragment": "Our FAQ documents do not provide information about refunds for free plans.",
+      "severity": "low",
+      "confidence_score": 0.9,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "Hi there! Thanks for asking. Since you're on our free plan, there haven't been any charges to your account, so there wouldn't be anything to refund.",
+      "severity": "medium",
+      "confidence_score": 0.98,
+      "agent": "tone"
+    }
+  ]
+}

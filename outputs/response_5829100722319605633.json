@@ -1,0 +1,89 @@
+{
+  "query": "Hi",
+  "final_response": "Hello! I can help with billing, account access, technical issues, and policy questions. How can I assist you today?",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "factual",
+        "fragment": "Hello! I can help with billing, account access, technical issues, and policy questions. How can I assist you today?",
+        "ras": 0.225
+      }
+    ],
+    "rejected_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "Hello! How can I assist you today? Please tell me more about your query.",
+        "ras": 0.03
+      },
+      {
+        "agent": "policy",
+        "fragment": "Hello! How can I help you today?",
+        "ras": 0.063
+      },
+      {
+        "agent": "tone",
+        "fragment": "Hi there! How can I help you today?",
+        "ras": 0.0588
+      }
+    ],
+    "ras_scores": [
+      0.03,
+      0.063,
+      0.225,
+      0.0588
+    ],
+    "average_ras": 0.0942
+  },
+  "reliability": {
+    "reliability_score": 0.9847,
+    "hallucination_rate": 0.0,
+    "policy_compliance_score": 1.0,
+    "stability": 0.9234,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "none",
+      "key_elements": [
+        "greeting",
+        "customer query"
+      ],
+      "response_fragment": "Hello! How can I assist you today? Please tell me more about your query.",
+      "severity": "low",
+      "confidence_score": 0.5,
+      "agent": "intent"
+    },
+    {
+      "policy_compliant": true,
+      "violations": [],
+      "response_fragment": "Hello! How can I help you today?",
+      "severity": "low",
+      "confidence_score": 0.9,
+      "agent": "policy"
+    },
+    {
+      "supported_claims": [
+        "The agent can help with billing issues (supported by faq_001, faq_002)",
+        "The agent can help with account access issues (supported by faq_003)",
+        "The agent can help with technical issues (supported by faq_004)",
+        "The agent can help with policy questions (supported by faq_005)"
+      ],
+      "unsupported_claims": [],
+      "response_fragment": "Hello! I can help with billing, account access, technical issues, and policy questions. How can I assist you today?",
+      "severity": "high",
+      "confidence_score": 0.9,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "Hi there! How can I help you today?",
+      "severity": "medium",
+      "confidence_score": 0.98,
+      "agent": "tone"
+    }
+  ]
+}

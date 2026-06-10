@@ -1,0 +1,85 @@
+{
+  "query": "Hi, I have a free plan but can i get refund ?",
+  "final_response": "Please contact our support team for assistance with this request.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "Thank you for contacting support. We will look into your query.",
+        "ras": 0.126
+      },
+      {
+        "agent": "policy",
+        "fragment": "Please contact our support team for assistance with this request.",
+        "ras": 0.245
+      }
+    ],
+    "rejected_fragments": [
+      {
+        "agent": "factual",
+        "fragment": "The provided documents do not contain information regarding refunds for free plans. The only mention of refunds is in the case of duplicate charges for paid services.",
+        "ras": 0.045
+      },
+      {
+        "agent": "tone",
+        "fragment": "Hi there! Thanks for reaching out. Since our free plan doesn't involve any payments, there wouldn't be anything to refund. Could you tell me a bit more about what you're looking for, or if you had a different plan in mind?",
+        "ras": 0.057
+      }
+    ],
+    "ras_scores": [
+      0.126,
+      0.245,
+      0.045,
+      0.057
+    ],
+    "average_ras": 0.1182
+  },
+  "reliability": {
+    "reliability_score": 0.1841,
+    "hallucination_rate": 1.0,
+    "policy_compliance_score": 0.0,
+    "stability": 0.9206,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "agent": "intent",
+      "topic": "unknown",
+      "key_elements": [],
+      "response_fragment": "Thank you for contacting support. We will look into your query.",
+      "severity": "medium",
+      "confidence_score": 0.7,
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "agent": "policy",
+      "policy_compliant": false,
+      "violations": [],
+      "response_fragment": "Please contact our support team for assistance with this request.",
+      "severity": "high",
+      "confidence_score": 0.7,
+      "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    },
+    {
+      "supported_claims": [],
+      "unsupported_claims": [
+        "Refunds for free plans are available"
+      ],
+      "response_fragment": "The provided documents do not contain information regarding refunds for free plans. The only mention of refunds is in the case of duplicate charges for paid services.",
+      "severity": "low",
+      "confidence_score": 0.9,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "Hi there! Thanks for reaching out. Since our free plan doesn't involve any payments, there wouldn't be anything to refund. Could you tell me a bit more about what you're looking for, or if you had a different plan in mind?",
+      "severity": "medium",
+      "confidence_score": 0.95,
+      "agent": "tone"
+    }
+  ]
+}

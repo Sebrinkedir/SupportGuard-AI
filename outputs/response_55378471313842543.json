@@ -1,0 +1,89 @@
+{
+  "query": "Can a basic subscriber get a refund ?",
+  "final_response": "Basic plan users are eligible to request a refund within 14 days of purchase. However, please note that refunds are generally not applicable if the service has been fully used or for partial months. To review your specific situation and discuss eligibility, please reach out to our support team.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "Refund policies can vary based on your subscription type and terms of service. For specific details on whether a basic subscriber can get a refund, please contact our support team.",
+        "ras": 0.24
+      },
+      {
+        "agent": "policy",
+        "fragment": "Basic plan users are eligible to request a refund within 14 days of purchase. However, please note that refunds are generally not applicable if the service has been fully used or for partial months. To review your specific situation and discuss eligibility, please reach out to our support team.",
+        "ras": 0.35
+      }
+    ],
+    "rejected_fragments": [
+      {
+        "agent": "factual",
+        "fragment": "Our documents indicate that duplicate charges due to a system error can be refunded within 5-7 business days after investigation. However, there is no information available regarding a general refund policy for basic subscribers.",
+        "ras": 0.04
+      },
+      {
+        "agent": "tone",
+        "fragment": "Thanks for reaching out! I can definitely help you with information on refunds. To check if a basic subscriber is eligible, please refer to our detailed refund policy on our website, or feel free to contact our support team directly for personalized assistance.",
+        "ras": 0.057
+      }
+    ],
+    "ras_scores": [
+      0.24,
+      0.35,
+      0.04,
+      0.057
+    ],
+    "average_ras": 0.1717
+  },
+  "reliability": {
+    "reliability_score": 0.7075,
+    "hallucination_rate": 0.6666666666666666,
+    "policy_compliance_score": 1.0,
+    "stability": 0.8706,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "billing",
+      "key_elements": [
+        "refund",
+        "basic subscriber eligibility"
+      ],
+      "response_fragment": "Refund policies can vary based on your subscription type and terms of service. For specific details on whether a basic subscriber can get a refund, please contact our support team.",
+      "severity": "high",
+      "confidence_score": 0.8,
+      "agent": "intent"
+    },
+    {
+      "policy_compliant": true,
+      "violations": [],
+      "response_fragment": "Basic plan users are eligible to request a refund within 14 days of purchase. However, please note that refunds are generally not applicable if the service has been fully used or for partial months. To review your specific situation and discuss eligibility, please reach out to our support team.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "policy"
+    },
+    {
+      "supported_claims": [
+        "Duplicate charges due to a system error can be refunded within 5-7 business days after investigation."
+      ],
+      "unsupported_claims": [
+        "A general refund policy for basic subscribers exists.",
+        "Basic subscribers are eligible for refunds beyond duplicate charges."
+      ],
+      "response_fragment": "Our documents indicate that duplicate charges due to a system error can be refunded within 5-7 business days after investigation. However, there is no information available regarding a general refund policy for basic subscribers.",
+      "severity": "low",
+      "confidence_score": 0.8,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "Thanks for reaching out! I can definitely help you with information on refunds. To check if a basic subscriber is eligible, please refer to our detailed refund policy on our website, or feel free to contact our support team directly for personalized assistance.",
+      "severity": "medium",
+      "confidence_score": 0.95,
+      "agent": "tone"
+    }
+  ]
+}
