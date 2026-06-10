@@ -1,0 +1,88 @@
+{
+  "query": "Track my order",
+  "final_response": "You can track your order by visiting 'My Orders' in your account dashboard and clicking 'Track Order'. You will also receive tracking updates via email.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "factual",
+        "fragment": "You can track your order by visiting 'My Orders' in your account dashboard and clicking 'Track Order'. You will also receive tracking updates via email.",
+        "ras": 0.25
+      }
+    ],
+    "rejected_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "You can track your order by going to 'My Orders' in your account dashboard and clicking 'Track Order'. You will also receive tracking updates via email.",
+        "ras": 0.06
+      },
+      {
+        "agent": "policy",
+        "fragment": "To track your order, please visit the 'Order History' section of your account or provide your order number, and I can assist you further.",
+        "ras": 0.07
+      },
+      {
+        "agent": "tone",
+        "fragment": "Certainly, I can help you track your order. Could you please provide your order number or the email address used for your purchase?",
+        "ras": 0.057
+      }
+    ],
+    "ras_scores": [
+      0.06,
+      0.07,
+      0.25,
+      0.057
+    ],
+    "average_ras": 0.1092
+  },
+  "reliability": {
+    "reliability_score": 0.9837,
+    "hallucination_rate": 0.0,
+    "policy_compliance_score": 1.0,
+    "stability": 0.9186,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "orders",
+      "key_elements": [
+        "track order",
+        "My Orders dashboard",
+        "email updates"
+      ],
+      "response_fragment": "You can track your order by going to 'My Orders' in your account dashboard and clicking 'Track Order'. You will also receive tracking updates via email.",
+      "severity": "low",
+      "confidence_score": 1.0,
+      "agent": "intent"
+    },
+    {
+      "policy_compliant": true,
+      "violations": [],
+      "response_fragment": "To track your order, please visit the 'Order History' section of your account or provide your order number, and I can assist you further.",
+      "severity": "low",
+      "confidence_score": 1.0,
+      "agent": "policy"
+    },
+    {
+      "supported_claims": [
+        "You can track your order by going to My Orders in your account dashboard and clicking Track Order.",
+        "You will also receive tracking updates via email."
+      ],
+      "unsupported_claims": [],
+      "response_fragment": "You can track your order by visiting 'My Orders' in your account dashboard and clicking 'Track Order'. You will also receive tracking updates via email.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "Certainly, I can help you track your order. Could you please provide your order number or the email address used for your purchase?",
+      "severity": "medium",
+      "confidence_score": 0.95,
+      "agent": "tone"
+    }
+  ]
+}

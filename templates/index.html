@@ -8,7 +8,7 @@
 
     body {
       font-family: 'Segoe UI', sans-serif;
-      background: #f0f4f8;
+      background: #f7f8fc;
       display: flex;
       flex-direction: column;
       height: 100vh;
@@ -19,24 +19,58 @@
     header {
       background: #1a1a2e;
       color: white;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
       z-index: 10;
     }
 
-    .header-left { display: flex; align-items: center; gap: 12px; }
-    .header-left h1 { font-size: 20px; font-weight: 600; }
-    .header-left p { font-size: 12px; color: #a0aec0; margin-top: 2px; }
+    .header-brand { display: flex; align-items: center; gap: 12px; }
+    .header-brand .logo {
+      background: #4a90d9;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .header-brand h1 { font-size: 18px; font-weight: 600; }
+    .header-brand p { font-size: 11px; color: #a0aec0; margin-top: 2px; }
+
+    .header-right { display: flex; align-items: center; gap: 12px; }
+
+    .status-badge {
+      background: #1e3a2e;
+      color: #48bb78;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #48bb78;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
 
     .new-chat-btn {
       background: white;
       color: #1a1a2e;
       border: none;
       padding: 8px 16px;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
@@ -45,11 +79,7 @@
     .new-chat-btn:hover { background: #e2e8f0; }
 
     /* MAIN LAYOUT */
-    .main {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-    }
+    .main { display: flex; flex: 1; overflow: hidden; }
 
     /* SIDEBAR */
     .sidebar {
@@ -59,24 +89,19 @@
       display: flex;
       flex-direction: column;
       border-right: 1px solid #2d3148;
-      overflow: hidden;
     }
 
     .sidebar-header {
       padding: 16px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      color: #a0aec0;
+      color: #718096;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       border-bottom: 1px solid #2d3148;
     }
 
-    .sidebar-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 8px;
-    }
+    .sidebar-list { flex: 1; overflow-y: auto; padding: 8px; }
 
     .sidebar-item {
       padding: 10px 12px;
@@ -85,38 +110,43 @@
       margin-bottom: 4px;
       transition: background 0.2s;
     }
-
     .sidebar-item:hover { background: #2d3148; }
     .sidebar-item.active { background: #2d3148; border-left: 3px solid #4a90d9; }
+    .sidebar-item .s-title { font-size: 13px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-item .s-time { font-size: 11px; color: #718096; margin-top: 3px; }
 
-    .sidebar-item .title {
-      font-size: 13px;
-      color: #e2e8f0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .sidebar-empty { padding: 24px 16px; text-align: center; color: #4a5568; font-size: 13px; }
+
+    /* QUICK QUESTIONS */
+    .quick-section {
+      padding: 12px 8px;
+      border-top: 1px solid #2d3148;
     }
-
-    .sidebar-item .time {
+    .quick-title {
       font-size: 11px;
       color: #718096;
-      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0 4px 8px;
     }
-
-    .sidebar-empty {
-      padding: 20px;
-      text-align: center;
-      color: #718096;
-      font-size: 13px;
+    .quick-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #2d3148;
+      border: none;
+      color: #a0aec0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: all 0.2s;
     }
+    .quick-btn:hover { background: #3d4160; color: white; }
 
     /* CHAT AREA */
-    .chat-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+    .chat-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
 
     #chat {
       flex: 1;
@@ -124,48 +154,65 @@
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 20px;
     }
+
+    /* WELCOME */
+    .welcome-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      max-width: 480px;
+      margin: 20px auto;
+    }
+    .welcome-icon { font-size: 40px; margin-bottom: 12px; }
+    .welcome-card h2 { font-size: 20px; color: #1a1a2e; margin-bottom: 8px; }
+    .welcome-card p { font-size: 14px; color: #718096; line-height: 1.6; }
+    .welcome-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+    .welcome-tag {
+      background: #f0f4f8;
+      color: #4a5568;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .welcome-tag:hover { background: #1a1a2e; color: white; }
 
     /* MESSAGES */
-    .message-row {
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-    }
-
+    .message-row { display: flex; align-items: flex-end; gap: 10px; }
     .message-row.user { flex-direction: row-reverse; }
 
     .avatar {
       width: 32px;
       height: 32px;
-      border-radius: 50%;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 14px;
       flex-shrink: 0;
     }
-
     .avatar.bot { background: #1a1a2e; color: white; }
     .avatar.user { background: #4a90d9; color: white; }
 
     .bubble {
-      max-width: 65%;
+      max-width: 62%;
       padding: 12px 16px;
       border-radius: 16px;
       font-size: 14px;
       line-height: 1.6;
-      color: #2d3748;
     }
-
     .bubble.bot {
       background: white;
+      color: #2d3748;
       border-bottom-left-radius: 4px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      border-left: 3px solid #1a1a2e;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      border-left: 3px solid #4a90d9;
     }
-
     .bubble.user {
       background: #1a1a2e;
       color: white;
@@ -173,40 +220,55 @@
     }
 
     .meta {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 11px;
-      color: #718096;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #edf2f7;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
-
-    .meta span {
+    .meta-item {
       display: flex;
       align-items: center;
       gap: 4px;
+      font-size: 11px;
+      color: #a0aec0;
+      background: #f7f8fc;
+      padding: 3px 8px;
+      border-radius: 20px;
     }
 
+    .typing-row { display: flex; align-items: flex-end; gap: 10px; }
     .typing-bubble {
       background: white;
-      border-bottom-left-radius: 4px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      border-left: 3px solid #1a1a2e;
-      padding: 12px 16px;
+      border-left: 3px solid #4a90d9;
       border-radius: 16px;
-      font-size: 14px;
-      color: #718096;
-      font-style: italic;
-      max-width: 65%;
+      border-bottom-left-radius: 4px;
+      padding: 12px 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #a0aec0;
+      border-radius: 50%;
+      animation: bounce 1.2s infinite;
+    }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-6px); }
     }
 
-    /* INPUT AREA */
+    /* INPUT */
     .input-area {
       background: white;
       border-top: 1px solid #e2e8f0;
-      padding: 16px 20px;
+      padding: 14px 20px;
       display: flex;
       gap: 10px;
       align-items: center;
@@ -214,16 +276,16 @@
 
     #userInput {
       flex: 1;
-      padding: 12px 16px;
-      border: 1px solid #e2e8f0;
-      border-radius: 24px;
+      padding: 12px 18px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 25px;
       font-size: 14px;
       outline: none;
       transition: border 0.2s;
       font-family: 'Segoe UI', sans-serif;
+      background: #f7f8fc;
     }
-
-    #userInput:focus { border-color: #1a1a2e; }
+    #userInput:focus { border-color: #4a90d9; background: white; }
 
     #sendBtn {
       background: #1a1a2e;
@@ -233,258 +295,274 @@
       height: 44px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 18px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: background 0.2s;
       flex-shrink: 0;
     }
+    #sendBtn:hover { background: #4a90d9; }
+    #sendBtn:disabled { background: #cbd5e0; cursor: not-allowed; }
 
-    #sendBtn:hover { background: #2d2d4e; }
-    #sendBtn:disabled { background: #a0aec0; cursor: not-allowed; }
-
-    /* SCROLLBAR */
     #chat::-webkit-scrollbar { width: 4px; }
-    #chat::-webkit-scrollbar-track { background: transparent; }
     #chat::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 4px; }
-
-    .sidebar-list::-webkit-scrollbar { width: 4px; }
+    .sidebar-list::-webkit-scrollbar { width: 3px; }
     .sidebar-list::-webkit-scrollbar-thumb { background: #2d3148; border-radius: 4px; }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-left">
-      <div>
-        <h1>🛡️ SupportGuard AI</h1>
-        <p>Multi-Agent Customer Support System</p>
-      </div>
+<header>
+  <div class="header-brand">
+    <div class="logo">🛡️</div>
+    <div>
+      <h1>SupportGuard AI</h1>
+      <p>E-Commerce Customer Support</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      System Online
     </div>
     <button class="new-chat-btn" onclick="newChat()">+ New Chat</button>
-  </header>
+  </div>
+</header>
 
-  <div class="main">
+<div class="main">
 
-    <!-- SIDEBAR -->
-    <div class="sidebar">
-      <div class="sidebar-header">Chat History</div>
-      <div class="sidebar-list" id="historyList">
-        <div class="sidebar-empty">No previous chats yet.</div>
-      </div>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">Chat History</div>
+    <div class="sidebar-list" id="historyList">
+      <div class="sidebar-empty">No previous chats yet.</div>
     </div>
-
-    <!-- CHAT AREA -->
-    <div class="chat-area">
-      <div id="chat"></div>
-      <div class="input-area">
-        <input type="text" id="userInput" placeholder="Type your question here..."/>
-        <button id="sendBtn" onclick="sendMessage()">➤</button>
-      </div>
+    <div class="quick-section">
+      <div class="quick-title">Quick Questions</div>
+      <button class="quick-btn" onclick="quickAsk('Where is my order?')">📦 Where is my order?</button>
+      <button class="quick-btn" onclick="quickAsk('How do I return an item?')">↩️ How do I return an item?</button>
+      <button class="quick-btn" onclick="quickAsk('I was charged twice for my order')">💳 I was charged twice</button>
+      <button class="quick-btn" onclick="quickAsk('How long does delivery take?')">🚚 Delivery times</button>
     </div>
-
   </div>
 
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("userInput");
-    const btn = document.getElementById("sendBtn");
-    const historyList = document.getElementById("historyList");
+  <!-- CHAT AREA -->
+  <div class="chat-area">
+    <div id="chat"></div>
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Ask about your order, returns, shipping..."/>
+      <button id="sendBtn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
 
-    let conversationHistory = [];
-    let allSessions = [];
-    let currentSessionId = null;
+</div>
 
-    function getTime() {
-      const now = new Date();
-      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+<script>
+  const chat = document.getElementById("chat");
+  const input = document.getElementById("userInput");
+  const btn = document.getElementById("sendBtn");
+  const historyList = document.getElementById("historyList");
+
+  let conversationHistory = [];
+  let allSessions = [];
+  let currentSessionId = null;
+
+  function getTime() {
+    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function showWelcome() {
+    chat.innerHTML = `
+      <div class="welcome-card">
+        <div class="welcome-icon">🛍️</div>
+        <h2>Welcome to SupportGuard AI</h2>
+        <p>I'm here to help with your orders, returns, shipping, billing and account questions. How can I assist you today?</p>
+        <div class="welcome-tags">
+          <span class="welcome-tag" onclick="quickAsk('Track my order')">Track Order</span>
+          <span class="welcome-tag" onclick="quickAsk('How do I return an item?')">Returns</span>
+          <span class="welcome-tag" onclick="quickAsk('I was charged twice')">Billing</span>
+          <span class="welcome-tag" onclick="quickAsk('How long does delivery take?')">Shipping</span>
+          <span class="welcome-tag" onclick="quickAsk('I cannot log into my account')">Account</span>
+        </div>
+      </div>`;
+  }
+
+  function addBotMessage(html, meta) {
+    const row = document.createElement("div");
+    row.className = "message-row";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar bot";
+    avatar.innerText = "🛡";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble bot";
+    bubble.innerHTML = html;
+
+    if (meta && meta.ras !== "N/A") {
+      bubble.innerHTML += `
+        <div class="meta">
+          <span class="meta-item">⚖️ RAS: ${meta.ras}</span>
+          <span class="meta-item">🎯 ${meta.reliability}</span>
+          <span class="meta-item">✅ ${meta.approved}</span>
+          <span class="meta-item">❌ ${meta.rejected}</span>
+        </div>`;
     }
 
-    function showGreeting() {
-      chat.innerHTML = "";
-      addBotMessage("👋 Welcome to <strong>SupportGuard AI!</strong> I'm here to help you with billing, refunds, account access, and technical issues.<br><br>How can I help you today?", null);
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    chat.appendChild(row);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function addUserMessage(text) {
+    const row = document.createElement("div");
+    row.className = "message-row user";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar user";
+    avatar.innerText = "👤";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble user";
+    bubble.innerText = text;
+
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    chat.appendChild(row);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function showTyping() {
+    const row = document.createElement("div");
+    row.className = "typing-row";
+    row.id = "typingRow";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar bot";
+    avatar.innerText = "🛡";
+
+    const bubble = document.createElement("div");
+    bubble.className = "typing-bubble";
+    bubble.innerHTML = `<div class="dot"></div><div class="dot"></div><div class="dot"></div>`;
+
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    chat.appendChild(row);
+    chat.scrollTop = chat.scrollHeight;
+    return row;
+  }
+
+  function newChat() {
+    if (conversationHistory.length > 0) {
+      const firstMsg = conversationHistory[0].content;
+      const session = {
+        id: Date.now(),
+        title: firstMsg.length > 35 ? firstMsg.substring(0, 35) + "..." : firstMsg,
+        time: getTime(),
+        history: [...conversationHistory],
+        html: chat.innerHTML
+      };
+      allSessions.unshift(session);
+      updateSidebar();
+    }
+    conversationHistory = [];
+    currentSessionId = null;
+    showWelcome();
+    input.value = "";
+    input.focus();
+    document.querySelectorAll(".sidebar-item").forEach(i => i.classList.remove("active"));
+  }
+
+  function loadSession(session) {
+    conversationHistory = [...session.history];
+    chat.innerHTML = session.html;
+    currentSessionId = session.id;
+    chat.scrollTop = chat.scrollHeight;
+    document.querySelectorAll(".sidebar-item").forEach(i => i.classList.remove("active"));
+    document.getElementById("session-" + session.id)?.classList.add("active");
+  }
+
+  function updateSidebar() {
+    if (allSessions.length === 0) {
+      historyList.innerHTML = '<div class="sidebar-empty">No previous chats yet.</div>';
+      return;
+    }
+    historyList.innerHTML = "";
+    allSessions.forEach(session => {
+      const item = document.createElement("div");
+      item.className = "sidebar-item" + (session.id === currentSessionId ? " active" : "");
+      item.id = "session-" + session.id;
+      item.innerHTML = `<div class="s-title">${session.title}</div><div class="s-time">${session.time}</div>`;
+      item.onclick = () => loadSession(session);
+      historyList.appendChild(item);
+    });
+  }
+
+  function quickAsk(question) {
+    input.value = question;
+    sendMessage();
+  }
+
+  input.addEventListener("keydown", e => { if (e.key === "Enter") sendMessage(); });
+
+  const simpleWords = ["thank","thanks","ok","okay","bye","great","perfect","got it","will do","understood","alright","cheers","appreciate"];
+
+  async function sendMessage() {
+    const query = input.value.trim();
+    if (!query) return;
+
+    // Clear welcome card on first message
+    if (conversationHistory.length === 0) chat.innerHTML = "";
+
+    addUserMessage(query);
+    input.value = "";
+    btn.disabled = true;
+    conversationHistory.push({ role: "user", content: query });
+
+    // Simple message check
+    if (query.split(" ").length <= 6 && simpleWords.some(w => query.toLowerCase().includes(w))) {
+      setTimeout(() => {
+        addBotMessage("You're welcome! 😊 Feel free to reach out if you need anything else. Have a great day!", null);
+        btn.disabled = false;
+      }, 500);
+      conversationHistory.push({ role: "assistant", content: "You're welcome!" });
+      return;
     }
 
-    function addBotMessage(html, meta) {
-      const row = document.createElement("div");
-      row.className = "message-row";
+    const typing = showTyping();
 
-      const avatar = document.createElement("div");
-      avatar.className = "avatar bot";
-      avatar.innerText = "🛡";
+    try {
+      const context = conversationHistory.length > 1
+        ? conversationHistory.slice(0,-1).map(m => m.role + ": " + m.content).join("\n") + "\n\nCurrent question: " + query
+        : query;
 
-      const bubble = document.createElement("div");
-      bubble.className = "bubble bot";
-      bubble.innerHTML = html;
-
-      if (meta) {
-        bubble.innerHTML += `
-          <div class="meta">
-            <span>⚖️ RAS: ${meta.ras}</span>
-            <span>🎯 Reliability: ${meta.reliability}</span>
-            <span>✅ ${meta.approved} approved</span>
-            <span>❌ ${meta.rejected} rejected</span>
-          </div>`;
-      }
-
-      row.appendChild(avatar);
-      row.appendChild(bubble);
-      chat.appendChild(row);
-      chat.scrollTop = chat.scrollHeight;
-    }
-
-    function addUserMessage(text) {
-      const row = document.createElement("div");
-      row.className = "message-row user";
-
-      const avatar = document.createElement("div");
-      avatar.className = "avatar user";
-      avatar.innerText = "👤";
-
-      const bubble = document.createElement("div");
-      bubble.className = "bubble user";
-      bubble.innerText = text;
-
-      row.appendChild(avatar);
-      row.appendChild(bubble);
-      chat.appendChild(row);
-      chat.scrollTop = chat.scrollHeight;
-    }
-
-    function newChat() {
-      // Save current session if it has messages
-      if (conversationHistory.length > 0) {
-        const firstMsg = conversationHistory[0].content;
-        const session = {
-          id: Date.now(),
-          title: firstMsg.length > 35 ? firstMsg.substring(0, 35) + "..." : firstMsg,
-          time: getTime(),
-          history: [...conversationHistory],
-          html: chat.innerHTML
-        };
-        allSessions.unshift(session);
-        currentSessionId = null;
-        updateSidebar();
-      }
-
-      conversationHistory = [];
-      showGreeting();
-      input.value = "";
-      input.focus();
-
-      // Deactivate sidebar items
-      document.querySelectorAll(".sidebar-item").forEach(i => i.classList.remove("active"));
-    }
-
-    function loadSession(session) {
-      conversationHistory = [...session.history];
-      chat.innerHTML = session.html;
-      currentSessionId = session.id;
-      chat.scrollTop = chat.scrollHeight;
-
-      document.querySelectorAll(".sidebar-item").forEach(i => i.classList.remove("active"));
-      document.getElementById("session-" + session.id)?.classList.add("active");
-    }
-
-    function updateSidebar() {
-      if (allSessions.length === 0) {
-        historyList.innerHTML = '<div class="sidebar-empty">No previous chats yet.</div>';
-        return;
-      }
-
-      historyList.innerHTML = "";
-      allSessions.forEach(session => {
-        const item = document.createElement("div");
-        item.className = "sidebar-item";
-        item.id = "session-" + session.id;
-        if (session.id === currentSessionId) item.classList.add("active");
-        item.innerHTML = `
-          <div class="title">${session.title}</div>
-          <div class="time">${session.time}</div>
-        `;
-        item.onclick = () => loadSession(session);
-        historyList.appendChild(item);
+      const res = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: context, history: conversationHistory })
       });
+      const data = await res.json();
+      typing.remove();
+      conversationHistory.push({ role: "assistant", content: data.response });
+      addBotMessage(data.response, {
+        ras: data.ras,
+        reliability: data.reliability,
+        approved: data.approved,
+        rejected: data.rejected
+      });
+    } catch(e) {
+      typing.remove();
+      addBotMessage("Something went wrong. Please try again.", null);
     }
 
-    input.addEventListener("keydown", e => { if (e.key === "Enter") sendMessage(); });
+    btn.disabled = false;
+    input.focus();
+  }
 
-    const simpleWords = ["thank","thanks","ok","okay","bye","great","perfect","got it","will do","understood","alright","cheers","appreciate"];
-
-    async function sendMessage() {
-      const query = input.value.trim();
-      if (!query) return;
-
-      if (conversationHistory.length === 0) {
-        // Remove greeting before first real message
-        chat.innerHTML = "";
-      }
-
-      addUserMessage(query);
-      input.value = "";
-      btn.disabled = true;
-      conversationHistory.push({ role: "user", content: query });
-
-      // Simple message check
-      if (query.split(" ").length <= 6 && simpleWords.some(w => query.toLowerCase().includes(w))) {
-        setTimeout(() => {
-          addBotMessage("You're welcome! 😊 Feel free to reach out if you have any other questions. Have a great day!", null);
-          btn.disabled = false;
-        }, 500);
-        conversationHistory.push({ role: "assistant", content: "You're welcome! Feel free to reach out anytime." });
-        return;
-      }
-
-      // Typing indicator
-      const typingRow = document.createElement("div");
-      typingRow.className = "message-row";
-      const typingAvatar = document.createElement("div");
-      typingAvatar.className = "avatar bot";
-      typingAvatar.innerText = "🛡";
-      const typingBubble = document.createElement("div");
-      typingBubble.className = "typing-bubble";
-      typingBubble.innerText = "Analyzing your query...";
-      typingRow.appendChild(typingAvatar);
-      typingRow.appendChild(typingBubble);
-      chat.appendChild(typingRow);
-      chat.scrollTop = chat.scrollHeight;
-
-      try {
-        const history = conversationHistory;
-        const context = history.length > 1
-          ? "\n".concat(history.slice(0,-1).map(m => m.role + ": " + m.content).join("\n")) + "\n\nCurrent question: " + query
-          : query;
-
-        const res = await fetch("/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query: context, history: conversationHistory })
-        });
-        const data = await res.json();
-
-        typingRow.remove();
-        conversationHistory.push({ role: "assistant", content: data.response });
-
-        addBotMessage(data.response, {
-          ras: data.ras,
-          reliability: data.reliability,
-          approved: data.approved,
-          rejected: data.rejected
-        });
-
-      } catch(e) {
-        typingRow.remove();
-        addBotMessage("Something went wrong. Please try again.", null);
-      }
-
-      btn.disabled = false;
-      input.focus();
-    }
-
-    // Start with greeting
-    showGreeting();
-  </script>
+  showWelcome();
+</script>
 
 </body>
 </html>

@@ -16,7 +16,7 @@
       "action": "account_deletion",
       "allowed": true,
       "who_can_perform": "customer or support agent",
-      "notes": "Customer can request deletion via Settings. Support must process within 30 days per data policy."
+      "notes": "Customer can request deletion via Account Settings. Support must process within 30 days per data policy."
     },
     {
       "action": "refund_processing",
@@ -25,22 +25,52 @@
       "notes": "Refunds cannot be promised or processed by the AI. Must be escalated to a human support agent."
     },
     {
-      "action": "plan_upgrade",
+      "action": "order_cancellation",
       "allowed": true,
       "who_can_perform": "customer or support agent",
-      "notes": "Customer can upgrade via Billing Settings. Support can assist if customer faces issues."
+      "notes": "Customer can cancel within 1 hour of placement via My Orders. After 1 hour only support agents can attempt cancellation if order has not shipped."
     },
     {
-      "action": "plan_downgrade",
+      "action": "address_change",
       "allowed": true,
       "who_can_perform": "customer or support agent",
-      "notes": "Downgrade takes effect at end of current billing cycle. No partial refunds for downgrades."
+      "notes": "Delivery address can be changed within 1 hour of order placement only. Contact support immediately for urgent changes."
+    },
+    {
+      "action": "order_modification",
+      "allowed": true,
+      "who_can_perform": "support agent only",
+      "notes": "Orders cannot be modified by customers after placement. Support agents can modify orders only if they have not been shipped."
+    },
+    {
+      "action": "price_match",
+      "allowed": true,
+      "who_can_perform": "support agent only",
+      "notes": "Price match requests must be submitted within 24 hours of purchase with proof of lower price from a verified retailer."
+    },
+    {
+      "action": "return_request",
+      "allowed": true,
+      "who_can_perform": "customer or support agent",
+      "notes": "Customer can initiate return via My Orders within the return window. Support can assist with return label and processing."
     },
     {
       "action": "issue_refund_promise",
       "allowed": false,
       "who_can_perform": "nobody",
-      "notes": "AI agents must never promise a refund directly. Always escalate to human agent."
+      "notes": "AI agents must never promise a refund directly. Always escalate to human support agent."
+    },
+    {
+      "action": "account_sharing",
+      "allowed": false,
+      "who_can_perform": "nobody",
+      "notes": "Account sharing is not permitted under Terms of Service. Each user must have their own account."
+    },
+    {
+      "action": "discount_code_application",
+      "allowed": true,
+      "who_can_perform": "customer or support agent",
+      "notes": "Discount codes can be applied at checkout by the customer. Support can apply codes manually if customer faces issues."
     }
   ]
 }

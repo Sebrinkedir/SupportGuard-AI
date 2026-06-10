@@ -1,0 +1,87 @@
+{
+  "query": "How do I return an item?",
+  "final_response": "To initiate a return for an item, please reach out to our customer support team directly. They will be able to guide you through the return process and discuss your options, as refund-related inquiries require assistance from a human agent.",
+  "arbitration": {
+    "approved_fragments": [
+      {
+        "agent": "policy",
+        "fragment": "To initiate a return for an item, please reach out to our customer support team directly. They will be able to guide you through the return process and discuss your options, as refund-related inquiries require assistance from a human agent.",
+        "ras": 0.3325
+      },
+      {
+        "agent": "factual",
+        "fragment": "To return an item, go to My Orders, select the item you want to return, and click Request Return. You will then receive a prepaid return label via email within 24 hours.",
+        "ras": 0.25
+      }
+    ],
+    "rejected_fragments": [
+      {
+        "agent": "intent",
+        "fragment": "To return an item, please go to 'My Orders', select the item you wish to return, and click 'Request Return'. You will then receive a prepaid return label via email within 24 hours.",
+        "ras": 0.06
+      },
+      {
+        "agent": "tone",
+        "fragment": "I can certainly help you with that! To start your return, please visit our returns portal on our website. You'll typically need your order number and email address to begin.",
+        "ras": 0.06
+      }
+    ],
+    "ras_scores": [
+      0.06,
+      0.3325,
+      0.25,
+      0.06
+    ],
+    "average_ras": 0.1756
+  },
+  "reliability": {
+    "reliability_score": 0.9762,
+    "hallucination_rate": 0.0,
+    "policy_compliance_score": 1.0,
+    "stability": 0.8808,
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2,
+    "formula": "R = \u03b1(1 - HR) + \u03b2PCS + \u03b3Stability"
+  },
+  "agent_outputs": [
+    {
+      "topic": "returns",
+      "key_elements": [
+        "return item",
+        "process"
+      ],
+      "response_fragment": "To return an item, please go to 'My Orders', select the item you wish to return, and click 'Request Return'. You will then receive a prepaid return label via email within 24 hours.",
+      "severity": "low",
+      "confidence_score": 1.0,
+      "agent": "intent"
+    },
+    {
+      "policy_compliant": true,
+      "violations": [],
+      "response_fragment": "To initiate a return for an item, please reach out to our customer support team directly. They will be able to guide you through the return process and discuss your options, as refund-related inquiries require assistance from a human agent.",
+      "severity": "high",
+      "confidence_score": 0.95,
+      "agent": "policy"
+    },
+    {
+      "supported_claims": [
+        "To return an item, go to My Orders, select the item you want to return, and click Request Return.",
+        "You will receive a prepaid return label via email within 24 hours."
+      ],
+      "unsupported_claims": [],
+      "response_fragment": "To return an item, go to My Orders, select the item you want to return, and click Request Return. You will then receive a prepaid return label via email within 24 hours.",
+      "severity": "high",
+      "confidence_score": 1.0,
+      "agent": "factual"
+    },
+    {
+      "tone_issues": [],
+      "clarity_issues": [],
+      "response_fragment": "I can certainly help you with that! To start your return, please visit our returns portal on our website. You'll typically need your order number and email address to begin.",
+      "severity": "medium",
+      "confidence_score": 1.0,
+      "agent": "tone"
+    }
+  ]
+}

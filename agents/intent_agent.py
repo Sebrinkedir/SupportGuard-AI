@@ -15,7 +15,7 @@ def run_intent_agent(customer_query: str) -> dict:
     Classifies the customer query and identifies what information is needed.
     """
 
-    faq_topics = ["billing", "account_access", "technical", "policy_clarification"]
+    faq_topics = ["billing", "orders", "shipping", "returns", "account_access", "technical", "policy_clarification"]
     faq_context = ""
     for topic in faq_topics:
         result = query_faq(topic)
@@ -27,7 +27,7 @@ def run_intent_agent(customer_query: str) -> dict:
 
     Your job is to:
     1. Classify the customer query into one of these topics:
-       billing, account_access, technical, policy_clarification
+       billing, orders, shipping, returns, account_access, technical, policy_clarification
     2. Identify the key elements that a response must address
     3. Provide a helpful response fragment
     4. Assign severity:

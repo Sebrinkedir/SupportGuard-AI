@@ -3,32 +3,122 @@
     {
       "id": "faq_001",
       "topic": "billing",
-      "question": "Why was I charged twice this month?",
-      "answer": "Duplicate charges can occur due to a system error. Please contact support with your transaction ID and we will investigate and refund the duplicate charge within 5-7 business days."
+      "question": "Why was I charged twice for my order?",
+      "answer": "Duplicate charges can occur due to a payment processing error. Please contact support with your order ID and transaction reference and we will investigate and refund the duplicate charge within 5-7 business days."
     },
     {
       "id": "faq_002",
       "topic": "billing",
       "question": "How do I update my payment method?",
-      "answer": "You can update your payment method by going to Account Settings, selecting Billing, and clicking Update Payment Method."
+      "answer": "You can update your payment method by going to Account Settings, selecting Payment Methods, and clicking Add or Update Payment Method."
     },
     {
       "id": "faq_003",
+      "topic": "billing",
+      "question": "Why was my payment declined?",
+      "answer": "Payments can be declined due to incorrect card details, insufficient funds, or bank restrictions. Please check your card details or contact your bank. You can also try a different payment method."
+    },
+    {
+      "id": "faq_004",
+      "topic": "billing",
+      "question": "Can I pay using installments?",
+      "answer": "Yes, installment payment options are available at checkout depending on your location and order value. Look for the Pay Later or Buy Now Pay Later option at checkout."
+    },
+    {
+      "id": "faq_005",
+      "topic": "orders",
+      "question": "How do I track my order?",
+      "answer": "You can track your order by going to My Orders in your account dashboard and clicking Track Order. You will also receive tracking updates via email."
+    },
+    {
+      "id": "faq_006",
+      "topic": "orders",
+      "question": "Can I cancel my order?",
+      "answer": "Orders can be cancelled within 1 hour of placement if they have not been processed for shipping. Go to My Orders and click Cancel Order. After 1 hour, cancellation may not be possible."
+    },
+    {
+      "id": "faq_007",
+      "topic": "orders",
+      "question": "My order arrived damaged, what do I do?",
+      "answer": "We are sorry to hear that. Please take photos of the damaged item and packaging and contact support within 48 hours of delivery. We will arrange a replacement or refund."
+    },
+    {
+      "id": "faq_008",
+      "topic": "orders",
+      "question": "I received the wrong item, what should I do?",
+      "answer": "Please contact support with your order ID and a photo of the item received. We will arrange a return and send the correct item as soon as possible."
+    },
+    {
+      "id": "faq_009",
+      "topic": "shipping",
+      "question": "How long does delivery take?",
+      "answer": "Standard delivery takes 3-5 business days. Express delivery takes 1-2 business days. International orders may take 7-14 business days depending on location."
+    },
+    {
+      "id": "faq_010",
+      "topic": "shipping",
+      "question": "Do you offer free shipping?",
+      "answer": "Yes, free standard shipping is available on orders over $50. Orders below $50 have a flat shipping fee of $4.99."
+    },
+    {
+      "id": "faq_011",
+      "topic": "shipping",
+      "question": "Can I change my delivery address after placing an order?",
+      "answer": "Delivery address changes can be made within 1 hour of placing the order. Contact support immediately with your order ID and new address."
+    },
+    {
+      "id": "faq_012",
+      "topic": "returns",
+      "question": "What is your return policy?",
+      "answer": "We accept returns within 30 days of delivery. Items must be unused and in original packaging. Some items such as perishables and digital products are non-returnable."
+    },
+    {
+      "id": "faq_013",
+      "topic": "returns",
+      "question": "How do I return an item?",
+      "answer": "Go to My Orders, select the item you want to return, and click Request Return. You will receive a prepaid return label via email within 24 hours."
+    },
+    {
+      "id": "faq_014",
       "topic": "account_access",
       "question": "I cannot log into my account.",
       "answer": "Please use the Forgot Password option on the login page. If the issue persists, contact support and we will verify your identity and restore access."
     },
     {
-      "id": "faq_004",
-      "topic": "technical",
-      "question": "The app is not loading properly.",
-      "answer": "Try clearing your browser cache and cookies. If the issue continues, check our status page for any ongoing outages."
+      "id": "faq_015",
+      "topic": "account_access",
+      "question": "How do I delete my account?",
+      "answer": "You can request account deletion by going to Account Settings and selecting Delete Account. Your data will be removed within 30 days in line with our data policy."
     },
     {
-      "id": "faq_005",
+      "id": "faq_016",
       "topic": "policy_clarification",
       "question": "Can I share my account with someone else?",
       "answer": "Account sharing is not permitted under our Terms of Service. Each user must have their own account."
+    },
+    {
+      "id": "faq_017",
+      "topic": "policy_clarification",
+      "question": "Do you price match?",
+      "answer": "Yes, we offer price matching on identical items sold by verified retailers. Contact support with a link to the lower price and your order ID within 24 hours of purchase."
+    },
+    {
+      "id": "faq_018",
+      "topic": "technical",
+      "question": "The website is not loading properly.",
+      "answer": "Try clearing your browser cache and cookies. If the issue continues, try a different browser or check our status page for any ongoing outages."
+    },
+    {
+      "id": "faq_019",
+      "topic": "technical",
+      "question": "The app is crashing on my phone.",
+      "answer": "Please try closing and reopening the app. If the issue persists, uninstall and reinstall the app. Make sure you have the latest version installed."
+    },
+    {
+      "id": "faq_020",
+      "topic": "technical",
+      "question": "I cannot add items to my cart.",
+      "answer": "This may be a browser compatibility issue. Try clearing your cache or using a different browser. If the problem continues please contact support."
     }
   ]
 }

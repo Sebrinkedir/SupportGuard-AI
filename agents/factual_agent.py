@@ -15,7 +15,7 @@ def run_factual_agent(customer_query: str) -> dict:
     Ensures all claims are supported by FAQ documents.
     """
 
-    faq_topics = ["billing", "account_access", "technical", "policy_clarification"]
+    faq_topics = ["billing", "orders", "shipping", "returns", "account_access", "technical", "policy_clarification"]
     faq_context = ""
     for topic in faq_topics:
         result = query_faq(topic)
